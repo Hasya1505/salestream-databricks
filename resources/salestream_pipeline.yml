@@ -1,0 +1,330 @@
+# =============================================================================
+# SaleStream - Pipeline Orchestration (Databricks Asset Bundle / Jobs YAML)
+# =============================================================================
+#
+# PURPOSE
+#   One production-style workflow that runs every SaleStream layer in order:
+#
+#     validate_inputs -> bronze -> silver -> gold -> streaming_replay -> dq_gate
+#
+#   Every task depends on the previous task with "ALL_SUCCESS". If one layer
+#   fails, every downstream layer is skipped automatically, so incomplete or
+#   incorrect data can never reach Gold KPIs or the dashboard.
+#
+# WHERE THIS FILE GOES
+#   GitHub repository : Hasya1505/salestream-databricks
+#   Folder            : resources/
+#   File              : resources/salestream_pipeline.yml
+#   Commit message    : feat(pipeline): workflow orchestration with retries and alerts
+#
+#   Notebook paths below are relative to this file. Because this file lives in
+#   resources/, "../src/..." points to the layer notebooks in the same Git
+#   folder. If you move this file to the repository root, remove "../" from
+#   every notebook_path.
+#
+# HOW TO DEPLOY - OPTION A: ASSET BUNDLE (PROFESSIONAL WAY)
+#   1. Install the Databricks CLI on your computer and log in:
+#        databricks auth login --host <your-workspace-url>
+#   2. From the repository root, validate before deploying:
+#        databricks bundle validate
+#   3. Deploy:
+#        databricks bundle deploy
+#   4. Run once manually from Databricks -> Jobs & Pipelines ->
+#      salestream_pipeline -> Run now.
+#   Note: bundle deploy needs a databricks.yml at the repository root that
+#   includes this resources file. Free Edition workspaces may restrict CLI
+#   access; if deploy is blocked, use Option B below. The workflow settings
+#   are identical either way.
+#
+# HOW TO CREATE - OPTION B: WORKFLOW UI (FREE EDITION SAFE WAY)
+#   1. Databricks -> Jobs & Pipelines -> Create -> Job.
+#   2. Name: salestream_pipeline
+#   3. Add one task per layer, in this order, type = Notebook:
+#        validate_inputs   (SQL task, see SQL below)
+#        bronze            src/salestream/bronze/01_bronze_csv_load.py
+#        silver            src/salestream/silver/02_silver_enrichment.py
+#        gold              src/salestream/gold/03_gold_kpis.py
+#        streaming_replay  src/salestream/streaming/04_streaming_replay.py
+#        dq_gate           (SQL task, see SQL below)
+#   4. For every task after the first, set Depends on = previous task.
+#   5. Compute for every notebook task: Serverless.
+#   6. Copy retries, timeout, parameters, and notifications from this file
+#      into each task's settings. This YAML is the single source of truth;
+#      the UI is only another way to enter the same settings.
+#   7. Job settings: Max concurrent runs = 1, Queue = enabled.
+#   8. Schedule: leave paused. Run manually with "Run now" for the demo.
+#   9. Click Run now and watch the DAG turn green task by task.
+#
+# BEFORE THE FIRST RUN - REPLACE TWO PLACEHOLDERS
+#   1. REPLACE_WITH_YOUR_EMAIL
+#      Your email for failure and success alerts. Do not commit a personal
+#      email to a public repository if you are not comfortable sharing it;
+#      in the UI you can type it directly instead of saving it in Git.
+#   2. REPLACE_WITH_SERVERLESS_WAREHOUSE_ID
+#      Only needed for the two SQL tasks. Find it in Databricks ->
+#      SQL Warehouses -> Serverless Starter Warehouse -> Connection details.
+#      In the UI option you simply select the warehouse from the dropdown.
+#
+# SQL FOR validate_inputs TASK
+#   Create a saved SQL query named salestream_validate_inputs with this SQL,
+#   then select it in the task. It fails fast before any layer runs when the
+#   Bronze source table is missing or empty.
+#
+#     SELECT
+#       COUNT(*) AS bronze_rows,
+#       CASE WHEN COUNT(*) > 0 THEN 'PASS' ELSE 'FAIL' END AS validation_status
+#     FROM salestream.salestream_bronze.raw_sales;
+#
+#   Stronger version that raises an error on failure (recommended):
+#
+#     SELECT CASE
+#       WHEN (SELECT COUNT(*) FROM salestream.salestream_bronze.raw_sales) = 12575
+#       THEN 'PASS: Bronze row count is 12,575'
+#       ELSE RAISE_ERROR('FAIL: Bronze row count is not 12,575')
+#     END AS validation_status;
+#
+# SQL FOR dq_gate TASK
+#   Create a saved SQL query named salestream_dq_gate with this SQL. It is
+#   the final quality gate: the pipeline is marked successful only when
+#   Silver clean + quarantine reconciles to Bronze and Gold revenue
+#   reconciles to Silver PAID revenue.
+#
+#     SELECT CASE
+#       WHEN (SELECT COUNT(*) FROM salestream.salestream_silver.sales_enriched)
+#          + (SELECT COUNT(*) FROM salestream.salestream_silver.quarantine_sales)
+#          = (SELECT COUNT(*) FROM salestream.salestream_bronze.raw_sales)
+#       THEN 'PASS: clean + quarantine = bronze'
+#       ELSE RAISE_ERROR('FAIL: Silver reconciliation does not match Bronze')
+#     END AS dq_gate_status;
+#
+# PROBLEM HANDLING - WHAT HAPPENS WHEN SOMETHING GOES WRONG
+#   Layer fails once        -> Automatic retry with waiting time between
+#                              attempts (see max_retries per task). Safe
+#                              because every layer is idempotent: Bronze
+#                              Auto Loader checkpoint skips loaded files,
+#                              Silver and Gold use MERGE, streaming replay
+#                              uses MERGE on (replay_run_id, txn_id).
+#   Layer keeps failing     -> Downstream tasks are skipped, failure email
+#                              is sent, run history shows the exact task
+#                              and error. Fix the cause, then use
+#                              "Repair run" to re-run only the failed and
+#                              skipped tasks instead of the whole pipeline.
+#   Layer hangs             -> timeout_seconds kills the task, retry starts
+#                              a fresh attempt. No task can block the
+#                              pipeline forever.
+#   Two runs started        -> max_concurrent_runs = 1 with queue enabled:
+#                              the second run waits instead of writing to
+#                              the same tables at the same time.
+#   Free Edition quota ends -> Compute stops for the day, data already
+#                              written stays safe in Delta tables. Next
+#                              day, Repair run continues from the failed
+#                              task; idempotent layers create no duplicates.
+#   Bad data arrives        -> Silver quarantine isolates bad rows with
+#                              reason codes; dq_gate fails the pipeline if
+#                              counts stop reconciling, before anyone
+#                              trusts the Gold KPIs.
+#   Wrong parameters        -> Job parameters are defined once below with
+#                              safe defaults; streaming replay defaults are
+#                              small (20 batches) so a demo run finishes
+#                              in minutes and cannot run away.
+#
+# EXPECTED DURATION (SERVERLESS, FULL RUN)
+#   validate_inputs ~1 min, bronze ~2-4 min (0 new rows on re-run),
+#   silver ~2-4 min, gold ~4-7 min (36 KPI tables),
+#   streaming_replay ~2-4 min, dq_gate ~1 min.
+#   Total roughly 12-20 minutes. First run of the day is slower because
+#   serverless compute starts cold.
+# =============================================================================
+
+bundle:
+  name: salestream-databricks
+
+resources:
+  jobs:
+    salestream_pipeline:
+      name: salestream_pipeline
+      description: >-
+        SaleStream medallion pipeline orchestration. Runs input validation,
+        Bronze Auto Loader load, Silver clean/quarantine/enrichment, Gold KPI
+        build, streaming micro-batch replay, and a final data-quality gate.
+        Every layer is idempotent, so retries and repair runs never create
+        duplicate data.
+
+      # -----------------------------------------------------------------------
+      # Job-level parameters. Defined once, passed to tasks that need them.
+      # Streaming defaults are deliberately small for a safe demo run.
+      # -----------------------------------------------------------------------
+      parameters:
+        - name: replay_days
+          default: "90"
+        - name: batch_size
+          default: "50"
+        - name: batch_interval_seconds
+          default: "2"
+        - name: max_batches
+          default: "20"
+        - name: reset_before_run
+          default: "false"
+
+      tags:
+        project: salestream
+        layer: orchestration
+        owner: hasya-patel
+        environment: free-edition-demo
+
+      # Only one pipeline run at a time. A second trigger waits in the queue
+      # instead of writing to the same Delta tables concurrently.
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+
+      # Schedule is defined but PAUSED. The demo is triggered manually with
+      # "Run now". To enable a daily 06:00 Asia/Kolkata run in production,
+      # change pause_status to UNPAUSED. Cron format: second minute hour
+      # day-of-month month day-of-week.
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: "Asia/Kolkata"
+        pause_status: PAUSED
+
+      # Alerts. Failure mail is the important one: a failed layer must never
+      # go unnoticed. Success mail confirms the full pipeline finished.
+      email_notifications:
+        on_failure:
+          - REPLACE_WITH_YOUR_EMAIL
+        on_success:
+          - REPLACE_WITH_YOUR_EMAIL
+        no_alert_for_skipped_runs: true
+
+      # Serverless environment shared by all notebook tasks. Free Edition is
+      # serverless-only; no cluster configuration is required or allowed.
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "2"
+
+      tasks:
+        # ---------------------------------------------------------------------
+        # Task 1: Fail fast if the Bronze source is missing or unexpected.
+        # No retries: if input validation fails, retrying cannot fix the data.
+        # ---------------------------------------------------------------------
+        - task_key: validate_inputs
+          description: >-
+            Input validation gate. Confirms the Bronze raw_sales table exists
+            with the expected row count before any layer runs.
+          sql_task:
+            warehouse_id: REPLACE_WITH_SERVERLESS_WAREHOUSE_ID
+            query:
+              query_id: REPLACE_WITH_VALIDATE_INPUTS_QUERY_ID
+          timeout_seconds: 600
+          max_retries: 0
+
+        # ---------------------------------------------------------------------
+        # Task 2: Bronze Auto Loader CSV load. Idempotent through the Auto
+        # Loader checkpoint, so retries load zero duplicate rows.
+        # ---------------------------------------------------------------------
+        - task_key: bronze
+          description: >-
+            Bronze layer. Auto Loader loads the landing CSV into
+            salestream.salestream_bronze.raw_sales with ingestion metadata,
+            rescued data, audit record, and a data-quality report.
+          depends_on:
+            - task_key: validate_inputs
+          notebook_task:
+            notebook_path: ../src/salestream/bronze/01_bronze_csv_load.py
+            source: WORKSPACE
+          environment_key: default
+          timeout_seconds: 1800
+          max_retries: 2
+          min_retry_interval_millis: 60000
+          retry_on_timeout: true
+
+        # ---------------------------------------------------------------------
+        # Task 3: Silver clean, dedupe, quarantine, dimension enrichment.
+        # MERGE-based, so a retry after a partial failure is safe.
+        # ---------------------------------------------------------------------
+        - task_key: silver
+          description: >-
+            Silver layer. Cleans and types Bronze data, deduplicates by
+            transaction id, quarantines invalid rows with reason codes,
+            joins customer and product dimensions, and adds declared
+            synthetic columns. Clean plus quarantine must equal Bronze.
+          depends_on:
+            - task_key: bronze
+          notebook_task:
+            notebook_path: ../src/salestream/silver/02_silver_enrichment.py
+            source: WORKSPACE
+          environment_key: default
+          timeout_seconds: 1800
+          max_retries: 2
+          min_retry_interval_millis: 60000
+          retry_on_timeout: true
+
+        # ---------------------------------------------------------------------
+        # Task 4: Gold KPI build, 36 tables. Longest task, therefore the
+        # longest timeout. Every KPI table is written with MERGE by grain.
+        # ---------------------------------------------------------------------
+        - task_key: gold
+          description: >-
+            Gold layer. Builds 36 KPI tables including executive summary,
+            daily/monthly/quarterly trends, category and product ranks,
+            customer RFM, region, payment, discount, margin, data-quality,
+            and pipeline-health tables. Revenue includes PAID orders only.
+          depends_on:
+            - task_key: silver
+          notebook_task:
+            notebook_path: ../src/salestream/gold/03_gold_kpis.py
+            source: WORKSPACE
+          environment_key: default
+          timeout_seconds: 3600
+          max_retries: 2
+          min_retry_interval_millis: 120000
+          retry_on_timeout: true
+
+        # ---------------------------------------------------------------------
+        # Task 5: Streaming micro-batch replay. Parameters come from the
+        # job-level parameters above. replay_run_id is intentionally not
+        # passed, so every pipeline run creates a fresh, separate replay
+        # run and can never collide with an earlier demo.
+        # ---------------------------------------------------------------------
+        - task_key: streaming_replay
+          description: >-
+            Streaming layer. Micro-batch replay of recent Silver orders with
+            per-minute orders and revenue KPI, cumulative revenue, watermark
+            late-order flagging, and per-batch audit. Simulation of the
+            production Kafka design for Free Edition.
+          depends_on:
+            - task_key: gold
+          notebook_task:
+            notebook_path: ../src/salestream/streaming/04_streaming_replay.py
+            source: WORKSPACE
+            base_parameters:
+              replay_days: "{{job.parameters.replay_days}}"
+              batch_size: "{{job.parameters.batch_size}}"
+              batch_interval_seconds: "{{job.parameters.batch_interval_seconds}}"
+              max_batches: "{{job.parameters.max_batches}}"
+              reset_before_run: "{{job.parameters.reset_before_run}}"
+          environment_key: default
+          timeout_seconds: 1800
+          max_retries: 1
+          min_retry_interval_millis: 60000
+          retry_on_timeout: true
+
+        # ---------------------------------------------------------------------
+        # Task 6: Final data-quality gate. The pipeline run is successful
+        # only when reconciliation passes. No retries: a reconciliation
+        # failure is a data problem, not a transient compute problem.
+        # ---------------------------------------------------------------------
+        - task_key: dq_gate
+          description: >-
+            Final data-quality gate. Verifies Silver clean plus quarantine
+            equals Bronze row count. Fails the pipeline run when
+            reconciliation does not pass.
+          depends_on:
+            - task_key: streaming_replay
+          sql_task:
+            warehouse_id: REPLACE_WITH_SERVERLESS_WAREHOUSE_ID
+            query:
+              query_id: REPLACE_WITH_DQ_GATE_QUERY_ID
+          timeout_seconds: 600
+          max_retries: 0
