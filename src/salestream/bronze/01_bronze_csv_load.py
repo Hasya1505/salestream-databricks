@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # SaleStream — Step 1: Bronze CSV Load (Databricks)
 # MAGIC
@@ -848,12 +852,3 @@ display(spark.sql(f"DESCRIBE HISTORY {BRONZE_TABLE} LIMIT 5"))
 # MAGIC - [ ] Audit row `SUCCESS` visible in `salestream.salestream_ops.ingestion_audit`
 # MAGIC - [ ] Re-run of Cell 8 loaded **0 new rows** (idempotency proven)
 # MAGIC - [ ] Screenshots saved: Cell 9 DQ output + Cell 11 verification
-# MAGIC
-# MAGIC ## Next step preview (NOT in this notebook)
-# MAGIC
-# MAGIC **Step 2 — Silver layer only:** read Bronze, cast types safely
-# MAGIC (`try_cast`), standardise discount (`True/False/blank` →
-# MAGIC `APPLIED/NOT_APPLIED/UNKNOWN`), quarantine bad rows with reason
-# MAGIC codes, join `dim_customer`/`dim_product`, add declared synthetic
-# MAGIC columns deterministically, MERGE idempotently. One layer at a time,
-# MAGIC same production standard as this notebook.
