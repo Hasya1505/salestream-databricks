@@ -471,7 +471,6 @@ Add screenshots under `docs/screenshots/` and link them here:
 - [x] DQ test batch proof
 - [x] 7-page executive dashboard
 - [x] 4 use-based Genie agents
-- [ ] Final screenshots and documentation polish
 
 ---
 
