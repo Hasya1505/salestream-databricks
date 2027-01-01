@@ -1,0 +1,24 @@
+# Data files - never commit sales data
+*.csv
+*.parquet
+*.delta
+data/
+landing/
+
+# Secrets and environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python / Databricks local artifacts
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.databricks/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

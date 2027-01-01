@@ -1,0 +1,3576 @@
+{
+  "datasets": [
+    {
+      "name": "d93fa3b2",
+      "displayName": "SaleStream dataset 01",
+      "queryLines": [
+        "SELECT\n    net_revenue,\n    estimated_profit,\n    profit_margin_pct,\n    average_order_value,\n    failed_rate_pct,\n    quarantine_rate_pct,\n    orders_paid,\n    orders_total,\n    period_start,\n    period_end,\n    top_category,\n    top_state,\n    repeat_customer_rate_pct\nFROM salestream.salestream_gold.kpi_executive_summary;\n"
+      ]
+    },
+    {
+      "name": "6232a6e3",
+      "displayName": "SaleStream dataset 02",
+      "queryLines": [
+        "SELECT\n    transaction_date,\n    net_revenue,\n    rolling_7d_avg_daily_revenue,\n    rolling_30d_avg_daily_revenue,\n    cumulative_net_revenue,\n    orders_paid\nFROM salestream.salestream_gold.kpi_daily_trend\nORDER BY transaction_date;\n"
+      ]
+    },
+    {
+      "name": "96750b29",
+      "displayName": "SaleStream dataset 03",
+      "queryLines": [
+        "SELECT\n    month_start,\n    year_month,\n    net_revenue,\n    estimated_profit,\n    orders_paid,\n    mom_revenue_growth_pct,\n    rolling_3m_avg_net_revenue\nFROM salestream.salestream_gold.kpi_monthly_sales\nORDER BY month_start;\n"
+      ]
+    },
+    {
+      "name": "57655f78",
+      "displayName": "SaleStream dataset 04",
+      "queryLines": [
+        "SELECT\n    quarter_start,\n    order_year,\n    order_quarter,\n    net_revenue,\n    estimated_profit,\n    qoq_revenue_growth_pct,\n    yoy_revenue_growth_pct,\n    yoy_profit_growth_pct\nFROM salestream.salestream_gold.kpi_quarterly_sales\nORDER BY quarter_start;\n"
+      ]
+    },
+    {
+      "name": "e0b6cfbe",
+      "displayName": "SaleStream dataset 05",
+      "queryLines": [
+        "SELECT\n    category,\n    net_revenue,\n    estimated_profit,\n    profit_margin_pct,\n    revenue_share_pct,\n    category_revenue_rank,\n    orders_paid\nFROM salestream.salestream_gold.kpi_category_sales\nORDER BY net_revenue DESC;\n"
+      ]
+    },
+    {
+      "name": "4e4c5d63",
+      "displayName": "SaleStream dataset 06",
+      "queryLines": [
+        "SELECT\n    month_start,\n    category,\n    net_revenue,\n    category_mom_revenue_growth_pct,\n    category_revenue_share_pct_in_month\nFROM salestream.salestream_gold.kpi_category_monthly_trend\nORDER BY month_start, category;\n"
+      ]
+    },
+    {
+      "name": "1b7d64d0",
+      "displayName": "SaleStream dataset 07",
+      "queryLines": [
+        "SELECT\n    state,\n    net_revenue,\n    estimated_profit,\n    revenue_share_pct,\n    state_revenue_rank,\n    orders_paid,\n    unique_customers\nFROM salestream.salestream_gold.kpi_region_sales\nORDER BY net_revenue DESC;\n"
+      ]
+    },
+    {
+      "name": "5a419768",
+      "displayName": "SaleStream dataset 08",
+      "queryLines": [
+        "SELECT\n    location,\n    net_revenue,\n    revenue_share_pct,\n    orders_paid,\n    paid_orders_share_pct,\n    profit_margin_pct,\n    failed_rate_pct\nFROM salestream.salestream_gold.kpi_location_type_sales\nORDER BY net_revenue DESC;\n"
+      ]
+    },
+    {
+      "name": "0698dced",
+      "displayName": "SaleStream dataset 09",
+      "queryLines": [
+        "SELECT\n    event_hour,\n    orders_paid,\n    orders_total,\n    net_revenue,\n    average_order_value,\n    failed_rate_pct\nFROM salestream.salestream_gold.kpi_hourly_sales\nORDER BY event_hour;\n"
+      ]
+    },
+    {
+      "name": "74f65d41",
+      "displayName": "SaleStream dataset 10",
+      "queryLines": [
+        "SELECT\n    weekday_number,\n    weekday_name,\n    is_weekend,\n    net_revenue,\n    orders_paid,\n    average_order_value\nFROM salestream.salestream_gold.kpi_weekday_sales\nORDER BY weekday_number;\n"
+      ]
+    },
+    {
+      "name": "4c6dc8fd",
+      "displayName": "SaleStream dataset 11",
+      "queryLines": [
+        "SELECT\n    rank_type,\n    rank_position,\n    product_id,\n    product_name,\n    category,\n    net_revenue,\n    estimated_profit,\n    quantity_sold_paid,\n    orders_paid\nFROM salestream.salestream_gold.kpi_product_top_bottom_10\nORDER BY rank_type, rank_position;\n"
+      ]
+    },
+    {
+      "name": "7a5fe558",
+      "displayName": "SaleStream dataset 12",
+      "queryLines": [
+        "SELECT\n    product_id,\n    product_name,\n    category,\n    net_revenue,\n    estimated_profit,\n    profit_margin_pct,\n    quantity_sold_paid,\n    profit_per_unit_sold,\n    product_revenue_rank\nFROM salestream.salestream_gold.kpi_product_sales\nORDER BY product_revenue_rank;\n"
+      ]
+    },
+    {
+      "name": "4c7caaee",
+      "displayName": "SaleStream dataset 13",
+      "queryLines": [
+        "SELECT\n    category,\n    location,\n    net_revenue,\n    orders_paid,\n    profit_margin_pct\nFROM salestream.salestream_gold.kpi_category_location\nORDER BY category, location;\n"
+      ]
+    },
+    {
+      "name": "9327fad7",
+      "displayName": "SaleStream dataset 14",
+      "queryLines": [
+        "SELECT\n    state,\n    category,\n    net_revenue,\n    orders_paid\nFROM salestream.salestream_gold.kpi_state_category_sales\nORDER BY state, category;\n"
+      ]
+    },
+    {
+      "name": "50455ef2",
+      "displayName": "SaleStream dataset 15",
+      "queryLines": [
+        "SELECT\n    price_band,\n    net_revenue,\n    estimated_profit,\n    profit_margin_pct,\n    orders_paid,\n    quantity_sold_paid\nFROM salestream.salestream_gold.kpi_price_band_sales\nORDER BY price_band;\n"
+      ]
+    },
+    {
+      "name": "3a4db55d",
+      "displayName": "SaleStream dataset 16",
+      "queryLines": [
+        "SELECT\n    quantity_band,\n    orders_paid,\n    net_revenue,\n    average_order_value,\n    avg_quantity_per_paid_order,\n    profit_margin_pct\nFROM salestream.salestream_gold.kpi_quantity_band_sales\nORDER BY quantity_band;\n"
+      ]
+    },
+    {
+      "name": "28914bb3",
+      "displayName": "SaleStream dataset 17",
+      "queryLines": [
+        "SELECT\n    customer_id,\n    customer_segment,\n    state,\n    net_revenue,\n    estimated_profit,\n    orders_paid,\n    average_order_value,\n    is_repeat_customer,\n    days_since_last_order,\n    churn_risk_label,\n    customer_revenue_rank\nFROM salestream.salestream_gold.kpi_customer_sales\nORDER BY customer_revenue_rank;\n"
+      ]
+    },
+    {
+      "name": "bb0fcb82",
+      "displayName": "SaleStream dataset 18",
+      "queryLines": [
+        "SELECT\n    rfm_segment,\n    COUNT(*) AS customers,\n    ROUND(SUM(monetary_net_revenue), 2) AS monetary_net_revenue,\n    ROUND(AVG(rfm_total_score), 2) AS avg_rfm_score\nFROM salestream.salestream_gold.kpi_customer_rfm\nGROUP BY rfm_segment\nORDER BY customers DESC;\n"
+      ]
+    },
+    {
+      "name": "c0a6d8dc",
+      "displayName": "SaleStream dataset 19",
+      "queryLines": [
+        "SELECT\n    customer_id,\n    customer_segment,\n    state,\n    last_order_date,\n    days_since_last_order,\n    churn_risk_label,\n    net_revenue,\n    estimated_12m_customer_value,\n    orders_paid\nFROM salestream.salestream_gold.kpi_customer_sales\nORDER BY days_since_last_order DESC;\n"
+      ]
+    },
+    {
+      "name": "c2e02084",
+      "displayName": "SaleStream dataset 20",
+      "queryLines": [
+        "SELECT\n    customer_segment,\n    net_revenue,\n    revenue_share_pct,\n    unique_customers,\n    repeat_customers,\n    repeat_customer_rate_pct,\n    average_order_value,\n    profit_margin_pct\nFROM salestream.salestream_gold.kpi_customer_segment_sales\nORDER BY net_revenue DESC;\n"
+      ]
+    },
+    {
+      "name": "d6b015ac",
+      "displayName": "SaleStream dataset 21",
+      "queryLines": [
+        "SELECT\n    acquisition_channel,\n    net_revenue,\n    orders_paid,\n    unique_customers,\n    average_order_value,\n    profit_margin_pct,\n    failed_rate_pct\nFROM salestream.salestream_gold.kpi_acquisition_channel_sales\nORDER BY net_revenue DESC;\n"
+      ]
+    },
+    {
+      "name": "15fdee3e",
+      "displayName": "SaleStream dataset 22",
+      "queryLines": [
+        "SELECT\n    payment_method,\n    orders_total,\n    orders_paid,\n    orders_failed,\n    orders_refunded,\n    failed_rate_pct,\n    refunded_rate_pct,\n    net_revenue\nFROM salestream.salestream_gold.kpi_payment_sales\nORDER BY orders_total DESC;\n"
+      ]
+    },
+    {
+      "name": "26788869",
+      "displayName": "SaleStream dataset 23",
+      "queryLines": [
+        "SELECT\n    payment_gateway,\n    orders_total,\n    orders_failed,\n    failed_rate_pct,\n    refunded_rate_pct,\n    net_revenue\nFROM salestream.salestream_gold.kpi_payment_gateway_sales\nORDER BY failed_rate_pct DESC;\n"
+      ]
+    },
+    {
+      "name": "c0c9a47f",
+      "displayName": "SaleStream dataset 24",
+      "queryLines": [
+        "SELECT\n    month_start,\n    year_month,\n    orders_total,\n    orders_failed,\n    orders_refunded,\n    failed_rate_pct,\n    refunded_rate_pct,\n    failed_order_value,\n    refunded_order_value,\n    paid_net_revenue\nFROM salestream.salestream_gold.kpi_failed_refunded_monthly\nORDER BY month_start;\n"
+      ]
+    },
+    {
+      "name": "c899dc20",
+      "displayName": "SaleStream dataset 25",
+      "queryLines": [
+        "SELECT\n    fulfillment_mode,\n    orders_paid,\n    orders_total,\n    net_revenue,\n    average_order_value,\n    failed_rate_pct\nFROM salestream.salestream_gold.kpi_fulfillment_sales\nORDER BY orders_paid DESC;\n"
+      ]
+    },
+    {
+      "name": "3cdd2c60",
+      "displayName": "SaleStream dataset 26",
+      "queryLines": [
+        "SELECT\n    discount_status,\n    avg_discount_rate_pct,\n    orders_paid,\n    net_revenue,\n    discount_amount,\n    effective_discount_pct,\n    average_order_value,\n    profit_margin_pct\nFROM salestream.salestream_gold.kpi_discount_impact\nORDER BY discount_status;\n"
+      ]
+    },
+    {
+      "name": "61d74537",
+      "displayName": "SaleStream dataset 27",
+      "queryLines": [
+        "SELECT\n    discount_rate_band,\n    orders_paid,\n    net_revenue,\n    discount_amount,\n    average_order_value,\n    profit_margin_pct\nFROM salestream.salestream_gold.kpi_discount_rate_band_sales\nORDER BY discount_rate_band;\n"
+      ]
+    },
+    {
+      "name": "1a212456",
+      "displayName": "SaleStream dataset 28",
+      "queryLines": [
+        "SELECT\n    margin_band,\n    orders_paid,\n    net_revenue,\n    estimated_profit,\n    loss_making_paid_orders\nFROM salestream.salestream_gold.kpi_margin_band_sales\nORDER BY margin_band;\n"
+      ]
+    },
+    {
+      "name": "ed5d3ea2",
+      "displayName": "SaleStream dataset 29",
+      "queryLines": [
+        "SELECT\n    category,\n    paid_orders,\n    loss_making_paid_orders,\n    loss_making_rate_pct,\n    total_loss_amount,\n    net_revenue,\n    estimated_profit\nFROM salestream.salestream_gold.kpi_loss_making_by_category\nORDER BY loss_making_paid_orders DESC;\n"
+      ]
+    },
+    {
+      "name": "b9ec59fd",
+      "displayName": "SaleStream dataset 30",
+      "queryLines": [
+        "SELECT\n    metric_name,\n    metric_value,\n    denominator,\n    metric_rate_pct,\n    metric_definition\nFROM salestream.salestream_gold.kpi_data_quality\nORDER BY metric_name;\n"
+      ]
+    },
+    {
+      "name": "66236c83",
+      "displayName": "SaleStream dataset 31",
+      "queryLines": [
+        "SELECT\n    quarantine_reason_code,\n    quarantined_rows,\n    pct_of_quarantine_rows,\n    ROUND(\n        SUM(quarantined_rows) OVER (ORDER BY quarantined_rows DESC)\n        * 100.0 / NULLIF(SUM(quarantined_rows) OVER (), 0), 2\n    ) AS cumulative_pct\nFROM salestream.salestream_gold.kpi_quarantine_reason\nORDER BY quarantined_rows DESC;\n"
+      ]
+    },
+    {
+      "name": "b40e2a2a",
+      "displayName": "SaleStream dataset 32",
+      "queryLines": [
+        "SELECT\n    month_start,\n    quarantine_reason_code,\n    quarantined_rows\nFROM salestream.salestream_gold.kpi_quarantine_monthly_trend\nORDER BY month_start, quarantine_reason_code;\n"
+      ]
+    },
+    {
+      "name": "eca9082f",
+      "displayName": "SaleStream dataset 33",
+      "queryLines": [
+        "SELECT\n    layer,\n    table_name,\n    row_count,\n    health_status\nFROM salestream.salestream_gold.kpi_pipeline_health\nORDER BY layer, table_name;\n"
+      ]
+    },
+    {
+      "name": "eaa2b030",
+      "displayName": "SaleStream dataset 34",
+      "queryLines": [
+        "SELECT\n    column_name,\n    column_origin,\n    definition\nFROM salestream.salestream_gold.kpi_synthetic_column_declaration\nORDER BY column_origin, column_name;\n"
+      ]
+    },
+    {
+      "name": "9a5cfa83",
+      "displayName": "SaleStream dataset 35",
+      "queryLines": [
+        "SELECT\n    CAST(is_imputed_price AS STRING) AS is_imputed_price,\n    CAST(is_imputed_total AS STRING) AS is_imputed_total,\n    orders_total,\n    orders_paid,\n    net_revenue,\n    estimated_profit\nFROM salestream.salestream_gold.kpi_imputed_row_impact\nORDER BY is_imputed_price, is_imputed_total;\n"
+      ]
+    },
+    {
+      "name": "d500cd31",
+      "displayName": "SaleStream dataset 36",
+      "queryLines": [
+        "SELECT\n    replay_run_id,\n    batch_id,\n    window_start,\n    window_end,\n    orders_in_batch,\n    cumulative_orders,\n    batch_net_revenue,\n    cumulative_net_revenue\nFROM salestream.salestream_gold.stream_replay_kpi_minute\nWHERE replay_run_id = (\n    SELECT replay_run_id\n    FROM salestream.salestream_gold.stream_replay_kpi_minute\n    ORDER BY window_end DESC\n    LIMIT 1\n)\nORDER BY batch_id;\n"
+      ]
+    },
+    {
+      "name": "16d19335",
+      "displayName": "SaleStream dataset 37",
+      "queryLines": [
+        "SELECT\n    replay_run_id,\n    batch_id,\n    orders_per_minute,\n    revenue_per_minute,\n    batch_estimated_profit,\n    failed_rate_pct\nFROM salestream.salestream_gold.stream_replay_kpi_minute\nWHERE replay_run_id = (\n    SELECT replay_run_id\n    FROM salestream.salestream_gold.stream_replay_kpi_minute\n    ORDER BY window_end DESC\n    LIMIT 1\n)\nORDER BY batch_id;\n"
+      ]
+    },
+    {
+      "name": "7f85aefb",
+      "displayName": "SaleStream dataset 38",
+      "queryLines": [
+        "SELECT\n    replay_run_id,\n    batch_id,\n    orders_in_batch,\n    orders_paid,\n    orders_failed,\n    orders_refunded,\n    failed_rate_pct,\n    late_orders,\n    batch_net_revenue,\n    cumulative_net_revenue\nFROM salestream.salestream_gold.stream_replay_kpi_minute\nWHERE replay_run_id = (\n    SELECT replay_run_id\n    FROM salestream.salestream_gold.stream_replay_kpi_minute\n    ORDER BY window_end DESC\n    LIMIT 1\n)\nORDER BY batch_id;\n"
+      ]
+    },
+    {
+      "name": "0530d9c1",
+      "displayName": "SaleStream dataset 39",
+      "queryLines": [
+        "SELECT\n    state,\n    city,\n    net_revenue,\n    orders_paid,\n    profit_margin_pct\nFROM salestream.salestream_gold.kpi_city_sales\nORDER BY net_revenue DESC;\n"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "664333fb",
+      "displayName": "Executive Overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "6e97f507",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Executive Overview"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "44864296",
+            "multilineTextboxSpec": {
+              "lines": [
+                "Gold KPIs  |  PAID orders only  |  FAILED and REFUNDED shown separately"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "fd7b0968",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d93fa3b2",
+                  "fields": [
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net Revenue"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Net Revenue"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "3e173c54",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d93fa3b2",
+                  "fields": [
+                    {
+                      "name": "estimated_profit",
+                      "expression": "`estimated_profit`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "estimated_profit",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Estimated Profit"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Estimated Profit"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "2526c1ca",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d93fa3b2",
+                  "fields": [
+                    {
+                      "name": "profit_margin_pct",
+                      "expression": "`profit_margin_pct`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "profit_margin_pct",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Profit Margin Pct"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Profit Margin"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "b4d82939",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d93fa3b2",
+                  "fields": [
+                    {
+                      "name": "average_order_value",
+                      "expression": "`average_order_value`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "average_order_value",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Average Order Value"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Avg Order Value"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "641ef2b5",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d93fa3b2",
+                  "fields": [
+                    {
+                      "name": "failed_rate_pct",
+                      "expression": "`failed_rate_pct`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "failed_rate_pct",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Failed Rate Pct"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Failed Rate"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 5,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "c58accc9",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d93fa3b2",
+                  "fields": [
+                    {
+                      "name": "quarantine_rate_pct",
+                      "expression": "`quarantine_rate_pct`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "quarantine_rate_pct",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Quarantine Rate Pct"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Quarantine Rate"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 5,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "757beaea",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "6232a6e3",
+                  "fields": [
+                    {
+                      "name": "transaction_date",
+                      "expression": "`transaction_date`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "area",
+              "encodings": {
+                "x": {
+                  "fieldName": "transaction_date",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Transaction Date"
+                },
+                "y": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net Revenue"
+                },
+                "color": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#431407",
+                      "#9A3412",
+                      "#EA580C",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Net Revenue"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Daily Revenue Trend"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "727c1b8c",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "96750b29",
+                  "fields": [
+                    {
+                      "name": "month_start",
+                      "expression": "`month_start`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "month_start",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Month Start"
+                },
+                "y": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net Revenue"
+                },
+                "color": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#431407",
+                      "#9A3412",
+                      "#EA580C",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Net Revenue"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Monthly Revenue"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 16,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "721e07e0",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e0b6cfbe",
+                  "fields": [
+                    {
+                      "name": "category",
+                      "expression": "`category`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net Revenue"
+                },
+                "y": {
+                  "fieldName": "category",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Category"
+                },
+                "color": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#431407",
+                      "#9A3412",
+                      "#EA580C",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Net Revenue"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Revenue by Category"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 24,
+            "width": 6,
+            "height": 8
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    },
+    {
+      "name": "9708cf91",
+      "displayName": "Sales Analysis",
+      "layout": [
+        {
+          "widget": {
+            "name": "b9c92f23",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Sales Analysis"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "34393712",
+            "multilineTextboxSpec": {
+              "lines": [
+                "Category, state, city and time patterns  |  Revenue includes PAID orders only"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "c8ad3e47",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "57655f78",
+                  "fields": [
+                    {
+                      "name": "quarter_start",
+                      "expression": "`quarter_start`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "quarter_start",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Quarter Start"
+                },
+                "y": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net Revenue"
+                },
+                "color": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#431407",
+                      "#9A3412",
+                      "#EA580C",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Net Revenue"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Quarterly Revenue"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "4db4d6fc",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e0b6cfbe",
+                  "fields": [
+                    {
+                      "name": "category",
+                      "expression": "`category`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net Revenue"
+                },
+                "y": {
+                  "fieldName": "category",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Category"
+                },
+                "color": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#431407",
+                      "#9A3412",
+                      "#EA580C",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Net Revenue"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Revenue by Category"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 10,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "91465611",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "4e4c5d63",
+                  "fields": [
+                    {
+                      "name": "month_start",
+                      "expression": "`month_start`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    },
+                    {
+                      "name": "category",
+                      "expression": "`category`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "month_start",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Month Start"
+                },
+                "y": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net Revenue"
+                },
+                "color": {
+                  "fieldName": "category",
+                  "scale": {
+                    "type": "categorical",
+                    "range": [
+                      "#F97316",
+                      "#F59E0B",
+                      "#FBBF24",
+                      "#FB923C",
+                      "#D97706",
+                      "#9CA3AF",
+                      "#6B7280",
+                      "#FDE68A"
+                    ]
+                  },
+                  "displayName": "Category"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Category Trend by Month"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 18,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "216feb7c",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "1b7d64d0",
+                  "fields": [
+                    {
+                      "name": "state",
+                      "expression": "`state`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net Revenue"
+                },
+                "y": {
+                  "fieldName": "state",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "State"
+                },
+                "color": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#431407",
+                      "#9A3412",
+                      "#EA580C",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Net Revenue"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Revenue by State"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 26,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "c4dc5ab1",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "5a419768",
+                  "fields": [
+                    {
+                      "name": "location",
+                      "expression": "`location`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net Revenue"
+                },
+                "color": {
+                  "fieldName": "location",
+                  "scale": {
+                    "type": "categorical",
+                    "range": [
+                      "#F97316",
+                      "#9CA3AF"
+                    ]
+                  },
+                  "displayName": "Location"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Online vs In-store"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 34,
+            "width": 3,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "2f6cd39d",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "0698dced",
+                  "fields": [
+                    {
+                      "name": "event_hour",
+                      "expression": "`event_hour`"
+                    },
+                    {
+                      "name": "orders_paid",
+                      "expression": "`orders_paid`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "event_hour",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Event Hour"
+                },
+                "y": {
+                  "fieldName": "orders_paid",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Orders Paid"
+                },
+                "color": {
+                  "fieldName": "orders_paid",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#431407",
+                      "#9A3412",
+                      "#EA580C",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Orders Paid"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Paid Orders by Hour"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 34,
+            "width": 3,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "b83d835d",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "74f65d41",
+                  "fields": [
+                    {
+                      "name": "weekday_name",
+                      "expression": "`weekday_name`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "weekday_name",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Weekday Name"
+                },
+                "y": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net Revenue"
+                },
+                "color": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#431407",
+                      "#9A3412",
+                      "#EA580C",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Net Revenue"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Revenue by Weekday"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 42,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "dbd8ec07",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "0530d9c1",
+                  "fields": [
+                    {
+                      "name": "city",
+                      "expression": "`city`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net Revenue"
+                },
+                "y": {
+                  "fieldName": "city",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "City"
+                },
+                "color": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#431407",
+                      "#9A3412",
+                      "#EA580C",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Net Revenue"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Revenue by City"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 50,
+            "width": 6,
+            "height": 8
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    },
+    {
+      "name": "0c159c80",
+      "displayName": "Product Deep Dive",
+      "layout": [
+        {
+          "widget": {
+            "name": "c4172190",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Product Deep Dive"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "e2904f81",
+            "multilineTextboxSpec": {
+              "lines": [
+                "Top products, margin and category mix  |  Revenue includes PAID orders only"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "fc0ce582",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "4c6dc8fd",
+                  "fields": [
+                    {
+                      "name": "rank_type",
+                      "expression": "`rank_type`"
+                    },
+                    {
+                      "name": "rank_position",
+                      "expression": "`rank_position`"
+                    },
+                    {
+                      "name": "product_name",
+                      "expression": "`product_name`"
+                    },
+                    {
+                      "name": "category",
+                      "expression": "`category`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    },
+                    {
+                      "name": "estimated_profit",
+                      "expression": "`estimated_profit`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "rank_type",
+                    "displayName": "Rank Type"
+                  },
+                  {
+                    "fieldName": "rank_position",
+                    "displayName": "Rank Position"
+                  },
+                  {
+                    "fieldName": "product_name",
+                    "displayName": "Product Name"
+                  },
+                  {
+                    "fieldName": "category",
+                    "displayName": "Category"
+                  },
+                  {
+                    "fieldName": "net_revenue",
+                    "displayName": "Net Revenue"
+                  },
+                  {
+                    "fieldName": "estimated_profit",
+                    "displayName": "Estimated Profit"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Top and Bottom 10 Products"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 9
+          }
+        },
+        {
+          "widget": {
+            "name": "0c29aa23",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7a5fe558",
+                  "fields": [
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    },
+                    {
+                      "name": "profit_margin_pct",
+                      "expression": "`profit_margin_pct`"
+                    },
+                    {
+                      "name": "category",
+                      "expression": "`category`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "scatter",
+              "encodings": {
+                "x": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net Revenue"
+                },
+                "y": {
+                  "fieldName": "profit_margin_pct",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Profit Margin Pct"
+                },
+                "color": {
+                  "fieldName": "category",
+                  "scale": {
+                    "type": "categorical",
+                    "range": [
+                      "#F97316",
+                      "#F59E0B",
+                      "#FBBF24",
+                      "#FB923C",
+                      "#D97706",
+                      "#9CA3AF",
+                      "#6B7280",
+                      "#FDE68A"
+                    ]
+                  },
+                  "displayName": "Category"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Product Margin vs Revenue"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "9017c25f",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "4c7caaee",
+                  "fields": [
+                    {
+                      "name": "location",
+                      "expression": "`location`"
+                    },
+                    {
+                      "name": "category",
+                      "expression": "`category`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "heatmap",
+              "encodings": {
+                "x": {
+                  "fieldName": "location",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Location"
+                },
+                "y": {
+                  "fieldName": "category",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Category"
+                },
+                "color": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#111827",
+                      "#431407",
+                      "#9A3412",
+                      "#F97316",
+                      "#FBBF24"
+                    ]
+                  },
+                  "displayName": "Net Revenue"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Category x Location"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 19,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "b30b1715",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9327fad7",
+                  "fields": [
+                    {
+                      "name": "category",
+                      "expression": "`category`"
+                    },
+                    {
+                      "name": "state",
+                      "expression": "`state`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "heatmap",
+              "encodings": {
+                "x": {
+                  "fieldName": "category",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Category"
+                },
+                "y": {
+                  "fieldName": "state",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "State"
+                },
+                "color": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#111827",
+                      "#431407",
+                      "#9A3412",
+                      "#F97316",
+                      "#FBBF24"
+                    ]
+                  },
+                  "displayName": "Net Revenue"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "State x Category"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 27,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "650fcd4c",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "50455ef2",
+                  "fields": [
+                    {
+                      "name": "price_band",
+                      "expression": "`price_band`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "price_band",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Price Band"
+                },
+                "y": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net Revenue"
+                },
+                "color": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#431407",
+                      "#9A3412",
+                      "#EA580C",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Net Revenue"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Revenue by Price Band"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 35,
+            "width": 3,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "5b2d330e",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3a4db55d",
+                  "fields": [
+                    {
+                      "name": "quantity_band",
+                      "expression": "`quantity_band`"
+                    },
+                    {
+                      "name": "orders_paid",
+                      "expression": "`orders_paid`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "quantity_band",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Quantity Band"
+                },
+                "y": {
+                  "fieldName": "orders_paid",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Orders Paid"
+                },
+                "color": {
+                  "fieldName": "orders_paid",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#431407",
+                      "#9A3412",
+                      "#EA580C",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Orders Paid"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Paid Orders by Basket Size"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 35,
+            "width": 3,
+            "height": 8
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    },
+    {
+      "name": "10d765c0",
+      "displayName": "Customer",
+      "layout": [
+        {
+          "widget": {
+            "name": "894ad47d",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Customer"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "104cec26",
+            "multilineTextboxSpec": {
+              "lines": [
+                "Customer value, RFM and churn risk  |  Customer attributes are synthetic and declared"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "d191ca04",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "28914bb3",
+                  "fields": [
+                    {
+                      "name": "customer_id",
+                      "expression": "`customer_id`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    },
+                    {
+                      "name": "customer_segment",
+                      "expression": "`customer_segment`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net Revenue"
+                },
+                "y": {
+                  "fieldName": "customer_id",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Customer Id"
+                },
+                "color": {
+                  "fieldName": "customer_segment",
+                  "scale": {
+                    "type": "categorical",
+                    "range": [
+                      "#F97316",
+                      "#F59E0B",
+                      "#FBBF24",
+                      "#FB923C"
+                    ]
+                  },
+                  "displayName": "Customer Segment"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Revenue by Customer"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "c5008d26",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "bb0fcb82",
+                  "fields": [
+                    {
+                      "name": "rfm_segment",
+                      "expression": "`rfm_segment`"
+                    },
+                    {
+                      "name": "customers",
+                      "expression": "`customers`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "customers",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Customers"
+                },
+                "color": {
+                  "fieldName": "rfm_segment",
+                  "scale": {
+                    "type": "categorical",
+                    "range": [
+                      "#F97316",
+                      "#F59E0B",
+                      "#FBBF24",
+                      "#FB923C",
+                      "#D97706",
+                      "#9CA3AF",
+                      "#6B7280",
+                      "#FDE68A"
+                    ]
+                  },
+                  "displayName": "Rfm Segment"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Customers by RFM Segment"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 10,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "e3603313",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c0a6d8dc",
+                  "fields": [
+                    {
+                      "name": "customer_id",
+                      "expression": "`customer_id`"
+                    },
+                    {
+                      "name": "customer_segment",
+                      "expression": "`customer_segment`"
+                    },
+                    {
+                      "name": "state",
+                      "expression": "`state`"
+                    },
+                    {
+                      "name": "days_since_last_order",
+                      "expression": "`days_since_last_order`"
+                    },
+                    {
+                      "name": "churn_risk_label",
+                      "expression": "`churn_risk_label`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "customer_id",
+                    "displayName": "Customer Id"
+                  },
+                  {
+                    "fieldName": "customer_segment",
+                    "displayName": "Customer Segment"
+                  },
+                  {
+                    "fieldName": "state",
+                    "displayName": "State"
+                  },
+                  {
+                    "fieldName": "days_since_last_order",
+                    "displayName": "Days Since Last Order"
+                  },
+                  {
+                    "fieldName": "churn_risk_label",
+                    "displayName": "Churn Risk Label"
+                  },
+                  {
+                    "fieldName": "net_revenue",
+                    "displayName": "Net Revenue"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Churn Risk Action List"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 18,
+            "width": 6,
+            "height": 9
+          }
+        },
+        {
+          "widget": {
+            "name": "37269455",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c2e02084",
+                  "fields": [
+                    {
+                      "name": "customer_segment",
+                      "expression": "`customer_segment`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net Revenue"
+                },
+                "y": {
+                  "fieldName": "customer_segment",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Customer Segment"
+                },
+                "color": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#431407",
+                      "#9A3412",
+                      "#EA580C",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Net Revenue"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Revenue by Segment"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 27,
+            "width": 3,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "508832d9",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d6b015ac",
+                  "fields": [
+                    {
+                      "name": "acquisition_channel",
+                      "expression": "`acquisition_channel`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net Revenue"
+                },
+                "y": {
+                  "fieldName": "acquisition_channel",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Acquisition Channel"
+                },
+                "color": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#431407",
+                      "#9A3412",
+                      "#EA580C",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Net Revenue"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Revenue by Acquisition Channel"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 27,
+            "width": 3,
+            "height": 8
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    },
+    {
+      "name": "1dbfca24",
+      "displayName": "Operations and Payment",
+      "layout": [
+        {
+          "widget": {
+            "name": "d086345f",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Operations and Payment"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "f4402234",
+            "multilineTextboxSpec": {
+              "lines": [
+                "Payment outcomes, gateways and discount impact  |  UNKNOWN discount is shown separately"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "631007f9",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "15fdee3e",
+                  "fields": [
+                    {
+                      "name": "payment_method",
+                      "expression": "`payment_method`"
+                    },
+                    {
+                      "name": "orders_paid",
+                      "expression": "`orders_paid`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "payment_method",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Payment Method"
+                },
+                "y": {
+                  "fieldName": "orders_paid",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Orders Paid"
+                },
+                "color": {
+                  "fieldName": "orders_paid",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#431407",
+                      "#9A3412",
+                      "#EA580C",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Orders Paid"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Paid Orders by Payment Method"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "a449fdec",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "26788869",
+                  "fields": [
+                    {
+                      "name": "payment_gateway",
+                      "expression": "`payment_gateway`"
+                    },
+                    {
+                      "name": "failed_rate_pct",
+                      "expression": "`failed_rate_pct`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "payment_gateway",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Payment Gateway"
+                },
+                "y": {
+                  "fieldName": "failed_rate_pct",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Failed Rate Pct"
+                },
+                "color": {
+                  "fieldName": "failed_rate_pct",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#450A0A",
+                      "#991B1B",
+                      "#DC2626",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Failed Rate Pct"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Gateway Failure Rate"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "8de297ce",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c0c9a47f",
+                  "fields": [
+                    {
+                      "name": "month_start",
+                      "expression": "`month_start`"
+                    },
+                    {
+                      "name": "failed_rate_pct",
+                      "expression": "`failed_rate_pct`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "month_start",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Month Start"
+                },
+                "y": {
+                  "fieldName": "failed_rate_pct",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Failed Rate Pct"
+                },
+                "color": {
+                  "fieldName": "failed_rate_pct",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#450A0A",
+                      "#991B1B",
+                      "#DC2626",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Failed Rate Pct"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Failed Rate by Month"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 10,
+            "width": 3,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "d2deaafa",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c899dc20",
+                  "fields": [
+                    {
+                      "name": "fulfillment_mode",
+                      "expression": "`fulfillment_mode`"
+                    },
+                    {
+                      "name": "orders_paid",
+                      "expression": "`orders_paid`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "fulfillment_mode",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Fulfillment Mode"
+                },
+                "y": {
+                  "fieldName": "orders_paid",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Orders Paid"
+                },
+                "color": {
+                  "fieldName": "orders_paid",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#431407",
+                      "#9A3412",
+                      "#EA580C",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Orders Paid"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Paid Orders by Fulfilment"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 10,
+            "width": 3,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "a2aff196",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3cdd2c60",
+                  "fields": [
+                    {
+                      "name": "discount_status",
+                      "expression": "`discount_status`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "discount_status",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Discount Status"
+                },
+                "y": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net Revenue"
+                },
+                "color": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#451A03",
+                      "#92400E",
+                      "#D97706",
+                      "#F59E0B",
+                      "#FCD34D"
+                    ]
+                  },
+                  "displayName": "Net Revenue"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Revenue by Discount Status"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 18,
+            "width": 3,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "9756b262",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "61d74537",
+                  "fields": [
+                    {
+                      "name": "discount_rate_band",
+                      "expression": "`discount_rate_band`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "discount_rate_band",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Discount Rate Band"
+                },
+                "y": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net Revenue"
+                },
+                "color": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#431407",
+                      "#9A3412",
+                      "#EA580C",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Net Revenue"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Revenue by Discount Rate Band"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 18,
+            "width": 3,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "7c45a909",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "1a212456",
+                  "fields": [
+                    {
+                      "name": "margin_band",
+                      "expression": "`margin_band`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "margin_band",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Margin Band"
+                },
+                "y": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net Revenue"
+                },
+                "color": {
+                  "fieldName": "net_revenue",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#431407",
+                      "#9A3412",
+                      "#EA580C",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Net Revenue"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Revenue by Margin Band"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 26,
+            "width": 3,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "aace3b9a",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ed5d3ea2",
+                  "fields": [
+                    {
+                      "name": "category",
+                      "expression": "`category`"
+                    },
+                    {
+                      "name": "loss_making_paid_orders",
+                      "expression": "`loss_making_paid_orders`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "loss_making_paid_orders",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Loss Making Paid Orders"
+                },
+                "y": {
+                  "fieldName": "category",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Category"
+                },
+                "color": {
+                  "fieldName": "loss_making_paid_orders",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#450A0A",
+                      "#991B1B",
+                      "#DC2626",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Loss Making Paid Orders"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Loss-making Orders by Category"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 26,
+            "width": 3,
+            "height": 8
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    },
+    {
+      "name": "32f5e299",
+      "displayName": "Data Quality and Pipeline",
+      "layout": [
+        {
+          "widget": {
+            "name": "cd2e9e42",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Data Quality and Pipeline"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "a27dcf17",
+            "multilineTextboxSpec": {
+              "lines": [
+                "Clean + quarantine = Bronze  |  Synthetic columns are declared, not hidden"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "49f08266",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "b9ec59fd",
+                  "fields": [
+                    {
+                      "name": "metric_name",
+                      "expression": "`metric_name`"
+                    },
+                    {
+                      "name": "metric_value",
+                      "expression": "`metric_value`"
+                    },
+                    {
+                      "name": "metric_rate_pct",
+                      "expression": "`metric_rate_pct`"
+                    },
+                    {
+                      "name": "metric_definition",
+                      "expression": "`metric_definition`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "metric_name",
+                    "displayName": "Metric Name"
+                  },
+                  {
+                    "fieldName": "metric_value",
+                    "displayName": "Metric Value"
+                  },
+                  {
+                    "fieldName": "metric_rate_pct",
+                    "displayName": "Metric Rate Pct"
+                  },
+                  {
+                    "fieldName": "metric_definition",
+                    "displayName": "Metric Definition"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Data Quality Metrics"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 9
+          }
+        },
+        {
+          "widget": {
+            "name": "cd222007",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "66236c83",
+                  "fields": [
+                    {
+                      "name": "quarantine_reason_code",
+                      "expression": "`quarantine_reason_code`"
+                    },
+                    {
+                      "name": "quarantined_rows",
+                      "expression": "`quarantined_rows`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "quarantined_rows",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Quarantined Rows"
+                },
+                "y": {
+                  "fieldName": "quarantine_reason_code",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Quarantine Reason Code"
+                },
+                "color": {
+                  "fieldName": "quarantined_rows",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#450A0A",
+                      "#991B1B",
+                      "#DC2626",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Quarantined Rows"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Quarantine Reasons"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "3f2b4c2e",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "b40e2a2a",
+                  "fields": [
+                    {
+                      "name": "month_start",
+                      "expression": "`month_start`"
+                    },
+                    {
+                      "name": "quarantined_rows",
+                      "expression": "`quarantined_rows`"
+                    },
+                    {
+                      "name": "quarantine_reason_code",
+                      "expression": "`quarantine_reason_code`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "month_start",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Month Start"
+                },
+                "y": {
+                  "fieldName": "quarantined_rows",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Quarantined Rows"
+                },
+                "color": {
+                  "fieldName": "quarantine_reason_code",
+                  "scale": {
+                    "type": "categorical",
+                    "range": [
+                      "#F97316",
+                      "#F59E0B",
+                      "#9CA3AF",
+                      "#6B7280"
+                    ]
+                  },
+                  "displayName": "Quarantine Reason Code"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Quarantine by Month"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 19,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "2313b69e",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "eca9082f",
+                  "fields": [
+                    {
+                      "name": "layer",
+                      "expression": "`layer`"
+                    },
+                    {
+                      "name": "table_name",
+                      "expression": "`table_name`"
+                    },
+                    {
+                      "name": "row_count",
+                      "expression": "`row_count`"
+                    },
+                    {
+                      "name": "health_status",
+                      "expression": "`health_status`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "layer",
+                    "displayName": "Layer"
+                  },
+                  {
+                    "fieldName": "table_name",
+                    "displayName": "Table Name"
+                  },
+                  {
+                    "fieldName": "row_count",
+                    "displayName": "Row Count"
+                  },
+                  {
+                    "fieldName": "health_status",
+                    "displayName": "Health Status"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Pipeline Health"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 27,
+            "width": 6,
+            "height": 9
+          }
+        },
+        {
+          "widget": {
+            "name": "d1243147",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "eaa2b030",
+                  "fields": [
+                    {
+                      "name": "column_name",
+                      "expression": "`column_name`"
+                    },
+                    {
+                      "name": "column_origin",
+                      "expression": "`column_origin`"
+                    },
+                    {
+                      "name": "definition",
+                      "expression": "`definition`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "column_name",
+                    "displayName": "Column Name"
+                  },
+                  {
+                    "fieldName": "column_origin",
+                    "displayName": "Column Origin"
+                  },
+                  {
+                    "fieldName": "definition",
+                    "displayName": "Definition"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Synthetic Column Declaration"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 36,
+            "width": 6,
+            "height": 9
+          }
+        },
+        {
+          "widget": {
+            "name": "6872ff2e",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9a5cfa83",
+                  "fields": [
+                    {
+                      "name": "is_imputed_price",
+                      "expression": "`is_imputed_price`"
+                    },
+                    {
+                      "name": "is_imputed_total",
+                      "expression": "`is_imputed_total`"
+                    },
+                    {
+                      "name": "orders_total",
+                      "expression": "`orders_total`"
+                    },
+                    {
+                      "name": "net_revenue",
+                      "expression": "`net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "is_imputed_price",
+                    "displayName": "Is Imputed Price"
+                  },
+                  {
+                    "fieldName": "is_imputed_total",
+                    "displayName": "Is Imputed Total"
+                  },
+                  {
+                    "fieldName": "orders_total",
+                    "displayName": "Orders Total"
+                  },
+                  {
+                    "fieldName": "net_revenue",
+                    "displayName": "Net Revenue"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Imputed Row Impact"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 45,
+            "width": 6,
+            "height": 9
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    },
+    {
+      "name": "a0c71f4c",
+      "displayName": "Streaming Replay",
+      "layout": [
+        {
+          "widget": {
+            "name": "be4ae7b5",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Streaming Replay"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "cfa62f87",
+            "multilineTextboxSpec": {
+              "lines": [
+                "Micro-batch replay simulation  |  Not Kafka and not live production traffic"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "cc2d9db4",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d500cd31",
+                  "fields": [
+                    {
+                      "name": "batch_id",
+                      "expression": "`batch_id`"
+                    },
+                    {
+                      "name": "cumulative_net_revenue",
+                      "expression": "`cumulative_net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "area",
+              "encodings": {
+                "x": {
+                  "fieldName": "batch_id",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Batch Id"
+                },
+                "y": {
+                  "fieldName": "cumulative_net_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Cumulative Net Revenue"
+                },
+                "color": {
+                  "fieldName": "cumulative_net_revenue",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#431407",
+                      "#9A3412",
+                      "#EA580C",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Cumulative Net Revenue"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Cumulative Replay Revenue"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "f444268d",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "16d19335",
+                  "fields": [
+                    {
+                      "name": "batch_id",
+                      "expression": "`batch_id`"
+                    },
+                    {
+                      "name": "orders_per_minute",
+                      "expression": "`orders_per_minute`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "batch_id",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Batch Id"
+                },
+                "y": {
+                  "fieldName": "orders_per_minute",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Orders Per Minute"
+                },
+                "color": {
+                  "fieldName": "orders_per_minute",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#431407",
+                      "#9A3412",
+                      "#EA580C",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Orders Per Minute"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Orders per Minute"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 10,
+            "width": 3,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "5f137d89",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "16d19335",
+                  "fields": [
+                    {
+                      "name": "batch_id",
+                      "expression": "`batch_id`"
+                    },
+                    {
+                      "name": "revenue_per_minute",
+                      "expression": "`revenue_per_minute`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "batch_id",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Batch Id"
+                },
+                "y": {
+                  "fieldName": "revenue_per_minute",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Revenue Per Minute"
+                },
+                "color": {
+                  "fieldName": "revenue_per_minute",
+                  "scale": {
+                    "type": "quantitative",
+                    "range": [
+                      "#431407",
+                      "#9A3412",
+                      "#EA580C",
+                      "#F97316",
+                      "#FDBA74"
+                    ]
+                  },
+                  "displayName": "Revenue Per Minute"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Revenue per Minute"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 10,
+            "width": 3,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "168205f6",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7f85aefb",
+                  "fields": [
+                    {
+                      "name": "batch_id",
+                      "expression": "`batch_id`"
+                    },
+                    {
+                      "name": "orders_in_batch",
+                      "expression": "`orders_in_batch`"
+                    },
+                    {
+                      "name": "orders_paid",
+                      "expression": "`orders_paid`"
+                    },
+                    {
+                      "name": "orders_failed",
+                      "expression": "`orders_failed`"
+                    },
+                    {
+                      "name": "failed_rate_pct",
+                      "expression": "`failed_rate_pct`"
+                    },
+                    {
+                      "name": "cumulative_net_revenue",
+                      "expression": "`cumulative_net_revenue`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "batch_id",
+                    "displayName": "Batch Id"
+                  },
+                  {
+                    "fieldName": "orders_in_batch",
+                    "displayName": "Orders In Batch"
+                  },
+                  {
+                    "fieldName": "orders_paid",
+                    "displayName": "Orders Paid"
+                  },
+                  {
+                    "fieldName": "orders_failed",
+                    "displayName": "Orders Failed"
+                  },
+                  {
+                    "fieldName": "failed_rate_pct",
+                    "displayName": "Failed Rate Pct"
+                  },
+                  {
+                    "fieldName": "cumulative_net_revenue",
+                    "displayName": "Cumulative Net Revenue"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Replay Batch Outcomes"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 18,
+            "width": 6,
+            "height": 9
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    }
+  ],
+  "uiSettings": {
+    "genieSpace": {
+      "isEnabled": true,
+      "enablementMode": "ENABLED"
+    }
+  }
+}
